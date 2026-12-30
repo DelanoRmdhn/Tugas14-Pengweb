@@ -4,7 +4,8 @@ import {
   TaskPriority as PrismaTaskPriority,
   TaskStatus as PrismaTaskStatus,
 } from '../generated/prisma/client.js';
-import { PrismaService } from '../auth/generated/prisma/prisma.service.js';
+// import { PrismaService } from '../auth/generated/prisma/prisma.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
 @Injectable()
