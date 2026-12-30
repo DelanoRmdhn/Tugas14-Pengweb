@@ -68,6 +68,8 @@ function Dashboard() {
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [priorityFilter, setPriorityFilter] = useState("ALL");
 
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
   // LOAD USER AND TASKS
   const loadData = async () => {
     try {
@@ -97,6 +99,14 @@ function Dashboard() {
     loadData();
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
   // STATISTICS
   const statistics = useMemo(() => {
     return {
@@ -109,10 +119,12 @@ function Dashboard() {
 
   // FILTER TASKS
   const filteredTasks = useMemo(() => {
+    const keyword = debouncedSearch.trim().toLowerCase();
+
     return tasks.filter((task) => {
       const matchesSearch =
-        task.title.toLowerCase().includes(search.toLowerCase()) ||
-        (task.description || "").toLowerCase().includes(search.toLowerCase());
+        task.title.toLowerCase().includes(keyword) ||
+        (task.description || "").toLowerCase().includes(keyword);
 
       const matchesStatus =
         statusFilter === "ALL" || task.status === statusFilter;
@@ -122,8 +134,7 @@ function Dashboard() {
 
       return matchesSearch && matchesStatus && matchesPriority;
     });
-  }, [tasks, search, statusFilter, priorityFilter]);
-
+  }, [tasks, debouncedSearch, statusFilter, priorityFilter]);
   // OPEN CREATE MODAL
   const openCreateModal = () => {
     setEditingTask(null);
